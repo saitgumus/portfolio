@@ -17,6 +17,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Optional measurable outcome line, e.g. "Ölçülebilir sonuç: ..." */
+    impact: z.string().optional(),
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     repoUrl: z.string().url().optional(),

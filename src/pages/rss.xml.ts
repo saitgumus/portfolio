@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/consts";
 
 export const GET: APIRoute = async (context) => {
   const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -10,7 +10,7 @@ export const GET: APIRoute = async (context) => {
 
   const site =
     context.site == null
-      ? "https://saitgumus.com"
+      ? SITE_URL
       : typeof context.site === "string"
         ? context.site
         : context.site.href;

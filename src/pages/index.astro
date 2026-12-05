@@ -3,6 +3,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import FormatDate from "@/components/FormatDate.astro";
 import { getCollection } from "astro:content";
+import { CONTACT } from "@/data/links";
+import { JOB_TITLE, PERSON, SITE_URL } from "@/consts";
+import { formatReadingTime, readingTimeMinutes } from "@/utils/readingTime";
 
 const blogFilter = ({ data }: { data: { draft?: boolean } }) =>
   import.meta.env.DEV || !data.draft;
@@ -16,13 +19,27 @@ const projects = (await getCollection("projects")).sort(
 const featured = projects.filter((p) => p.data.featured);
 const latestPosts = posts.slice(0, 3);
 
-const homeDescription =
-  "Senior software engineer building scalable products and complex backend systems — capital markets infrastructure, cloud-native apps, microservices, and end-to-end delivery.";
+const homeDescription = `${JOB_TITLE} building scalable products and complex backend systems — capital markets infrastructure, cloud-native apps, microservices, and end-to-end delivery.`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PERSON.name,
+  jobTitle: PERSON.jobTitle,
+  worksFor: {
+    "@type": "Organization",
+    name: PERSON.worksFor,
+  },
+  url: SITE_URL,
+  sameAs: [CONTACT.linkedin, CONTACT.github].filter((u) => !u.includes("TODO")),
+};
 ---
 
 <BaseLayout description={homeDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
   <section class="space-y-5">
-    <p class="text-sm font-medium uppercase tracking-wide text-sky-400/90">Senior Software Engineer</p>
+    <p class="text-sm font-medium uppercase tracking-wide text-sky-400/90">{JOB_TITLE}</p>
     <h1 class="text-balance text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
       I build reliable software for products, platforms, and complex systems.
     </h1>
@@ -31,10 +48,10 @@ const homeDescription =
       maintainable systems across backend, web, and delivery workflows, with a focus on clarity, scalability, and
       long-term quality.
     </p>
-    <p class="text-sm text-zinc-500">
-      <span class="font-medium text-zinc-400">Currently</span> Software Engineer at MKK
+    <p class="text-sm text-zinc-400">
+      <span class="font-medium text-zinc-300">Currently</span> {JOB_TITLE} at MKK
       <span class="mx-1.5 text-zinc-600" aria-hidden="true">·</span>
-      <span class="font-medium text-zinc-400">Previously</span> Software Developer at Trendyol Group
+      <span class="font-medium text-zinc-300">Previously</span> Software Developer at Trendyol Group
     </p>
     <div class="flex flex-wrap gap-3 pt-1">
       <a
@@ -50,7 +67,7 @@ const homeDescription =
         Read Writing
       </a>
       <a
-        href="/about/"
+        href="#contact"
         class="inline-flex items-center rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium text-zinc-200 no-underline hover:border-zinc-600 hover:bg-zinc-900/80"
       >
         Contact Me
@@ -86,7 +103,7 @@ const homeDescription =
 
   <section class="mt-10 space-y-3" aria-labelledby="areas-heading">
     <h2 id="areas-heading" class="text-lg font-semibold text-zinc-100">Areas I work in</h2>
-    <p class="max-w-2xl text-sm leading-relaxed text-zinc-500">
+    <p class="max-w-2xl text-sm leading-relaxed text-zinc-400">
       Representative themes from production work—not an exhaustive skill matrix.
     </p>
     <ul class="flex flex-wrap gap-2 text-sm">
@@ -100,20 +117,20 @@ const homeDescription =
   </section>
 
   <section class="mt-14 space-y-6" aria-labelledby="featured-heading">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="featured-heading" class="text-lg font-semibold text-zinc-100">Featured projects</h2>
+      <a href="/projects/" class="text-sm font-medium text-zinc-300 no-underline hover:text-zinc-100">View all</a>
+    </div>
     <p class="max-w-2xl text-base leading-relaxed text-zinc-400">
       A mix of production-style product and integration work with personal projects that show how I think about code,
       delivery, and long-term maintainability.
     </p>
-    <div class="flex items-end justify-between gap-4">
-      <h2 id="featured-heading" class="text-lg font-semibold text-zinc-100">Featured projects</h2>
-      <a href="/projects/" class="text-sm font-medium text-zinc-400 no-underline hover:text-zinc-200">View all</a>
-    </div>
     <div class="grid gap-4 sm:grid-cols-2">
       {
         featured.length > 0 ? (
           featured.map((project) => <ProjectCard project={project} />)
         ) : (
-          <p class="text-sm text-zinc-500">
+          <p class="text-sm text-zinc-400">
             Mark a project with <code class="text-zinc-300">featured: true</code> in frontmatter.
           </p>
         )
@@ -122,31 +139,85 @@ const homeDescription =
   </section>
 
   <section class="mt-14 space-y-6" aria-labelledby="writing-heading">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="writing-heading" class="text-lg font-semibold text-zinc-100">Latest writing</h2>
+      <a href="/blog/" class="text-sm font-medium text-zinc-300 no-underline hover:text-zinc-100">Archive</a>
+    </div>
     <p class="max-w-2xl text-base leading-relaxed text-zinc-400">
       I use writing to clarify ideas, document decisions, and share what I learn while building software. This blog is
       where I collect notes on engineering, tools, and the craft of making things that last.
     </p>
-    <div class="flex items-end justify-between gap-4">
-      <h2 id="writing-heading" class="text-lg font-semibold text-zinc-100">Latest writing</h2>
-      <a href="/blog/" class="text-sm font-medium text-zinc-400 no-underline hover:text-zinc-200">Archive</a>
-    </div>
     <ul class="divide-y divide-zinc-800 rounded-xl border border-zinc-800 bg-zinc-900/30">
       {
-        latestPosts.map((post) => (
-          <li class="flex flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <div>
-              <a href={`/blog/${post.slug}/`} class="text-base font-medium text-zinc-100 no-underline hover:text-white">
-                {post.data.title}
-              </a>
-              <p class="mt-1 text-sm text-zinc-500">{post.data.description}</p>
-            </div>
-            <p class="shrink-0 text-sm text-zinc-500">
-              <FormatDate date={post.data.pubDate} />
-            </p>
-          </li>
-        ))
+        latestPosts.map((post) => {
+          const minutes = readingTimeMinutes(post.body);
+          return (
+            <li class="flex flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div>
+                <a href={`/blog/${post.slug}/`} class="text-base font-medium text-zinc-100 no-underline hover:text-white">
+                  {post.data.title}
+                </a>
+                <p class="mt-1 text-sm text-zinc-400">{post.data.description}</p>
+              </div>
+              <p class="shrink-0 text-sm text-zinc-400">
+                <FormatDate date={post.data.pubDate} />
+                <span class="mx-1.5 text-zinc-600" aria-hidden="true">
+                  ·
+                </span>
+                {formatReadingTime(minutes)}
+              </p>
+            </li>
+          );
+        })
       }
     </ul>
+  </section>
+
+  <section
+    id="contact"
+    class="mt-14 space-y-5 border-t border-zinc-800/80 pt-10"
+    aria-labelledby="contact-heading"
+  >
+    <h2 id="contact-heading" class="text-lg font-semibold text-zinc-100">Contact</h2>
+    <p class="max-w-2xl text-base leading-relaxed text-zinc-400">
+      Prefer LinkedIn for professional notes, GitHub for code, or email for a direct line. CV download is available when
+      the file is in place.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={CONTACT.linkedin}
+        rel="noreferrer"
+        target="_blank"
+        class="inline-flex items-center rounded-md border border-zinc-600 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 no-underline hover:border-zinc-500 hover:bg-zinc-800"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={CONTACT.github}
+        rel="noreferrer"
+        target="_blank"
+        class="inline-flex items-center rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium text-zinc-200 no-underline hover:border-zinc-600 hover:bg-zinc-900/80"
+      >
+        GitHub
+      </a>
+      <a
+        href={CONTACT.email}
+        class="inline-flex items-center rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium text-zinc-200 no-underline hover:border-zinc-600 hover:bg-zinc-900/80"
+      >
+        Email
+      </a>
+      <a
+        href={CONTACT.cv}
+        download
+        class="inline-flex items-center rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium text-zinc-200 no-underline hover:border-zinc-600 hover:bg-zinc-900/80"
+      >
+        Download CV
+      </a>
+    </div>
+    <p class="text-xs text-zinc-500">
+      Update URLs in <code class="text-zinc-400">src/data/links.ts</code> (currently TODO placeholders). Place the CV at
+      <code class="text-zinc-400">public/cv.pdf</code>.
+    </p>
   </section>
 
   <section class="mt-16 border-t border-zinc-800/80 pt-10" aria-labelledby="closing-heading">

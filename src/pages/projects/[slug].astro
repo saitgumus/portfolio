@@ -18,13 +18,13 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
-const { title, description, date, tags, repoUrl, demoUrl } = project.data;
+const { title, description, impact, date, tags, repoUrl, demoUrl } = project.data;
 ---
 
 <BaseLayout title={title} description={description}>
   <article>
     <header class="mb-8 space-y-4 border-b border-zinc-800 pb-8">
-      <p class="text-sm text-zinc-500">
+      <p class="text-sm text-zinc-400">
         <FormatDate date={date} />
         {
           tags.length > 0 && (
@@ -39,6 +39,13 @@ const { title, description, date, tags, repoUrl, demoUrl } = project.data;
       </p>
       <h1 class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">{title}</h1>
       <p class="text-lg text-zinc-400">{description}</p>
+      {
+        impact && (
+          <p class="text-base text-zinc-300">
+            <span class="font-medium text-zinc-200">Impact:</span> {impact}
+          </p>
+        )
+      }
       <div class="flex flex-wrap gap-4 text-sm">
         {
           demoUrl && (

@@ -6,14 +6,14 @@ interface Props {
   project: CollectionEntry<"projects">;
 }
 const { project } = Astro.props;
-const { title, description, date, tags, repoUrl, demoUrl } = project.data;
+const { title, description, impact, date, tags, repoUrl, demoUrl } = project.data;
 ---
 
 <article
   class="group flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 shadow-sm transition hover:border-zinc-700 hover:bg-zinc-900/70"
 >
   <div class="flex flex-1 flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
       <FormatDate date={date} />
       {
         tags.length > 0 && (
@@ -39,6 +39,13 @@ const { title, description, date, tags, repoUrl, demoUrl } = project.data;
       </a>
     </h2>
     <p class="text-sm leading-relaxed text-zinc-400">{description}</p>
+    {
+      impact && (
+        <p class="text-sm leading-relaxed text-zinc-300">
+          <span class="font-medium text-zinc-200">Impact:</span> {impact}
+        </p>
+      )
+    }
   </div>
   <div class="mt-4 flex flex-wrap gap-3 text-sm">
     <a
@@ -49,14 +56,14 @@ const { title, description, date, tags, repoUrl, demoUrl } = project.data;
     </a>
     {
       demoUrl && (
-        <a href={demoUrl} class="text-zinc-400 no-underline hover:text-zinc-200" rel="noreferrer" target="_blank">
+        <a href={demoUrl} class="text-zinc-300 no-underline hover:text-zinc-100" rel="noreferrer" target="_blank">
           Live
         </a>
       )
     }
     {
       repoUrl && (
-        <a href={repoUrl} class="text-zinc-400 no-underline hover:text-zinc-200" rel="noreferrer" target="_blank">
+        <a href={repoUrl} class="text-zinc-300 no-underline hover:text-zinc-100" rel="noreferrer" target="_blank">
           Repo
         </a>
       )

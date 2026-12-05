@@ -1,12 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const LINKEDIN = "https://www.linkedin.com/in/saitgumus";
+import { CONTACT } from "@/data/links";
+import { JOB_TITLE } from "@/consts";
 ---
 
 <BaseLayout
   title="About"
-  description="Sait Gumus — capital markets & securities infrastructure, cloud-native engineering, MKK and Trendyol experience."
+  description={`Sait Gumus — ${JOB_TITLE}; capital markets & securities infrastructure, cloud-native engineering, MKK and Trendyol experience.`}
 >
   <article class="space-y-8">
     <header class="space-y-3">
@@ -24,7 +24,7 @@ const LINKEDIN = "https://www.linkedin.com/in/saitgumus";
     >
       <p>
         I’m <strong>Sait Gumus</strong>, a software engineer focused on <strong>capital markets and securities
-        infrastructure</strong>. I currently work as a Software Engineer at <strong>MKK</strong> (Merkezi Kayıt
+        infrastructure</strong>. I currently work as a {JOB_TITLE} at <strong>MKK</strong> (Merkezi Kayıt
         Kuruluşu — Turkey’s central securities depository), building and evolving systems where correctness, auditability,
         and operational resilience matter as much as feature delivery.
       </p>
@@ -48,9 +48,13 @@ const LINKEDIN = "https://www.linkedin.com/in/saitgumus";
       </p>
       <p>
         <strong>Connect:</strong>{" "}
-        <a href={LINKEDIN} rel="noreferrer" target="_blank">LinkedIn</a>
+        <a href={CONTACT.linkedin} rel="noreferrer" target="_blank">LinkedIn</a>
         {" · "}
-        <a href="/">Home</a>
+        <a href={CONTACT.github} rel="noreferrer" target="_blank">GitHub</a>
+        {" · "}
+        <a href={CONTACT.email}>Email</a>
+        {" · "}
+        <a href="/#contact">Contact</a>
       </p>
     </div>
   </article>

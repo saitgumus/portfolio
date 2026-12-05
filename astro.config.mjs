@@ -8,7 +8,7 @@ const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://saitgumus.com",
+  site: "https://www.saitgumus.com",
   output: "static",
   integrations: [tailwind({ applyBaseStyles: false }), sitemap()],
   vite: {

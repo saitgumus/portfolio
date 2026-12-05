@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import FormatDate from "@/components/FormatDate.astro";
 import { getCollection } from "astro:content";
+import { formatReadingTime, readingTimeMinutes } from "@/utils/readingTime";
 
 const blogFilter = ({ data }: { data: { draft?: boolean } }) =>
   import.meta.env.DEV || !data.draft;
@@ -15,28 +16,38 @@ const posts = (await getCollection("blog", blogFilter)).sort(
   <header class="mb-10 space-y-3">
     <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">Blog</h1>
     <p class="max-w-2xl text-lg text-zinc-400">
-      Markdown files in <code class="text-sm text-zinc-300">src/content/blog/</code>. Drafts stay local until you ship
-      a production build.
+      Notes on engineering, tools, and the craft of building software that lasts.
     </p>
   </header>
   <ul class="divide-y divide-zinc-800 rounded-xl border border-zinc-800 bg-zinc-900/30">
     {
-      posts.map((post) => (
-        <li class="flex flex-col gap-2 px-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-          <div class="space-y-1">
-            <a href={`/blog/${post.slug}/`} class="text-lg font-medium text-zinc-100 no-underline hover:text-white">
-              {post.data.title}
-            </a>
-            <p class="text-sm text-zinc-500">{post.data.description}</p>
-            {post.data.tags.length > 0 && (
-              <p class="text-xs text-zinc-600">{post.data.tags.join(" · ")}</p>
-            )}
-          </div>
-          <p class="shrink-0 text-sm text-zinc-500">
-            <FormatDate date={post.data.pubDate} />
-          </p>
-        </li>
-      ))
+      posts.map((post) => {
+        const minutes = readingTimeMinutes(post.body);
+        return (
+          <li class="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            <div class="space-y-2">
+              <a href={`/blog/${post.slug}/`} class="text-lg font-medium text-zinc-100 no-underline hover:text-white">
+                {post.data.title}
+              </a>
+              <p class="text-sm text-zinc-400">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <ul class="flex flex-wrap gap-2" aria-label="Tags">
+                  {post.data.tags.map((tag) => (
+                    <li class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-300">{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <p class="shrink-0 text-sm text-zinc-400">
+              <FormatDate date={post.data.pubDate} />
+              <span class="mx-1.5 text-zinc-600" aria-hidden="true">
+                ·
+              </span>
+              {formatReadingTime(minutes)}
+            </p>
+          </li>
+        );
+      })
     }
   </ul>
 </BaseLayout>

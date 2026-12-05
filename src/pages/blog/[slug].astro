@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import FormatDate from "@/components/FormatDate.astro";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
+import { formatReadingTime, readingTimeMinutes } from "@/utils/readingTime";
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -22,12 +23,13 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTimeMinutes(post.body);
 ---
 
 <BaseLayout title={title} description={description}>
   <article>
     <header class="mb-8 space-y-4 border-b border-zinc-800 pb-8">
-      <p class="text-sm text-zinc-500">
+      <p class="text-sm text-zinc-400">
         Published <FormatDate date={pubDate} />
         {
           updatedDate && (
@@ -39,18 +41,18 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
             </>
           )
         }
+        <span class="mx-2" aria-hidden="true">·</span>
+        {formatReadingTime(minutes)}
       </p>
       <h1 class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">{title}</h1>
       <p class="text-lg text-zinc-400">{description}</p>
       {
         tags.length > 0 && (
-          <p class="text-sm text-zinc-600">
+          <ul class="flex flex-wrap gap-2" aria-label="Tags">
             {tags.map((t) => (
-              <span class="mr-2 inline-block rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-300">
-                {t}
-              </span>
+              <li class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-300">{t}</li>
             ))}
-          </p>
+          </ul>
         )
       }
     </header>

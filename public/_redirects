@@ -1,0 +1,2 @@
+# Canonical host: www.saitgumus.com (see also Cloudflare Redirect Rules note in README)
+https://saitgumus.com/* https://www.saitgumus.com/:splat 301
